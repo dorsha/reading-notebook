@@ -133,6 +133,11 @@ button:focus-visible{ outline:3px solid var(--accent); outline-offset:2px; }
 
 .sec{ margin:0 0 -12px; font-size:1.25rem; font-weight:600; }
 .stories{ display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 235px), 1fr)); gap:18px; }
+.lvl-sec{ display:grid; gap:14px; }
+.lvl-head{ display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 14px; padding-bottom:8px; border-bottom:2px dashed var(--rule); }
+.lvl-head h3{ margin:0; font-size:1.2rem; font-weight:600; display:inline-flex; align-items:center; gap:8px; }
+.lvl-note{ color:var(--muted); }
+.lvl-count{ margin-inline-start:auto; color:var(--muted); font-variant-numeric:tabular-nums; }
 .card{
   text-align:start; background:var(--paper); border:0; border-radius:20px; box-shadow:var(--shadow);
   padding:0; cursor:pointer; overflow:hidden; display:grid; grid-template-rows:auto 1fr;
@@ -399,6 +404,153 @@ button:focus-visible{ outline:3px solid var(--accent); outline-offset:2px; }
       ]
     },
     {
+      id: 'frog', level: 1, pic: '🐸', tile: 'park', title: 'Fred the Frog', he: 'פרד הצפרדע',
+      lines: [
+        'This is Fred.',
+        'Fred is a little green frog.',
+        'Fred can jump.',
+        'He can jump very high!',
+        'He jumps on a log.',
+        'He jumps on a rock.',
+        "Oops! Now he jumps on Dad's head!"
+      ],
+      qs: [
+        { t: 'pic', q: 'What is Fred?', he: 'מה זה פרד?', o: [['🐸', 'a frog'], ['🐶', 'a dog'], ['🐟', 'a fish']], a: 0, ref: 1 },
+        { t: 'mc', q: 'What color is Fred?', he: 'באיזה צבע פרד?', o: ['green', 'red', 'blue'], a: 0, ref: 1 },
+        { t: 'yn', q: 'Fred can jump very high.', he: 'פרד יכול לקפוץ גבוה מאוד.', a: 0, ref: 3 },
+        { t: 'mc', q: 'Where does Fred jump first?', he: 'על מה פרד קופץ קודם?', o: ['on a log', 'on a car', 'on a cake'], a: 0, ref: 4 },
+        { t: 'fill', q: "Oops! Now he jumps on Dad's ___!", he: 'אופס! עכשיו הוא קופץ על ה___ של אבא!', o: ['head', 'bed', 'cake'], a: 0, ref: 6 }
+      ]
+    },
+    {
+      id: 'pizza', level: 1, pic: '🍕', tile: 'cake', title: 'Pizza Night', he: 'ערב פיצה',
+      lines: [
+        'I love pizza!',
+        'I like pizza with cheese.',
+        'My brother likes pizza with olives.',
+        'Mom likes pizza with corn.',
+        'Tonight Dad makes pizza with ice~cream!',
+        'Yuck? No... yum!'
+      ],
+      qs: [
+        { t: 'yn', q: 'I love pizza.', he: 'אני אוהב/ת פיצה.', a: 0, ref: 0 },
+        { t: 'fill', q: 'My brother likes pizza with ___.', he: 'אח שלי אוהב פיצה עם ___.', o: ['olives', 'eggs', 'milk'], a: 0, ref: 2 },
+        { t: 'mc', q: 'Who likes pizza with corn?', he: 'מי אוהבת פיצה עם תירס?', o: ['Mom', 'Dad', 'my brother'], a: 0, ref: 3 },
+        { t: 'pic', q: 'What does Dad put on the pizza tonight?', he: 'מה אבא שם על הפיצה הערב?', o: [['🍦', 'ice cream'], ['🍌', 'bananas'], ['🥕', 'carrots']], a: 0, ref: 4 },
+        { t: 'yn', q: 'The pizza with ice~cream is yummy.', he: 'הפיצה עם הגלידה טעימה.', a: 0, ref: 5 }
+      ]
+    },
+    {
+      id: 'robot', level: 1, pic: '🤖', tile: 'rain', title: 'My Robot Beep', he: 'הרובוט שלי ביפ',
+      lines: [
+        'I have a robot.',
+        'His name is Beep.',
+        'Beep is big and blue.',
+        'Beep can clean my room.',
+        'Beep can make my bed.',
+        "But Beep can't sing.",
+        'When Beep sings, my dog runs away!'
+      ],
+      qs: [
+        { t: 'mc', q: "What is the robot's name?", he: 'איך קוראים לרובוט?', o: ['Beep', 'Bop', 'Bob'], a: 0, ref: 1 },
+        { t: 'mc', q: 'What color is Beep?', he: 'באיזה צבע ביפ?', o: ['blue', 'red', 'yellow'], a: 0, ref: 2 },
+        { t: 'yn', q: 'Beep can clean my room.', he: 'ביפ יכול לנקות את החדר שלי.', a: 0, ref: 3 },
+        { t: 'yn', q: 'Beep can sing.', he: 'ביפ יודע לשיר.', a: 1, ref: 5 },
+        { t: 'fill', q: 'When Beep sings, my dog runs ___!', he: 'כשביפ שר, הכלב שלי בורח!', o: ['away', 'up', 'in'], a: 0, ref: 6 }
+      ]
+    },
+    {
+      id: 'socks', level: 1, pic: '🧦', tile: 'bag', title: 'Where Are My Socks?', he: 'איפה הגרביים שלי?',
+      lines: [
+        'I have new red socks.',
+        'But where are my socks?',
+        'They are not on my bed.',
+        'They are not in my shoes.',
+        'Look! My cat has my socks.',
+        'Now my cat has red feet!'
+      ],
+      qs: [
+        { t: 'yn', q: 'I have new socks.', he: 'יש לי גרביים חדשות.', a: 0, ref: 0 },
+        { t: 'mc', q: 'What color are the socks?', he: 'באיזה צבע הגרביים?', o: ['red', 'green', 'white'], a: 0, ref: 0 },
+        { t: 'yn', q: 'The socks are on my bed.', he: 'הגרביים על המיטה שלי.', a: 1, ref: 2 },
+        { t: 'pic', q: 'Who has my socks?', he: 'אצל מי הגרביים שלי?', o: [['🐱', 'my cat'], ['🐶', 'my dog'], ['🐟', 'my fish']], a: 0, ref: 4 },
+        { t: 'fill', q: 'Now my cat has red ___!', he: 'עכשיו לחתול שלי יש ___ אדומות!', o: ['feet', 'eyes', 'ears'], a: 0, ref: 5 }
+      ]
+    },
+    {
+      id: 'riddle', level: 1, pic: '🦒', tile: 'cake', title: 'Who Am I?', he: 'מי אני?',
+      lines: [
+        'I am an animal.',
+        'I am very, very tall.',
+        'I have a long neck.',
+        'I am yellow and brown.',
+        'I eat green leaves from the trees.',
+        'Who am I?',
+        'I am a giraffe!'
+      ],
+      qs: [
+        { t: 'yn', q: 'The animal is small.', he: 'החיה קטנה.', a: 1, ref: 1 },
+        { t: 'mc', q: 'What does the animal have?', he: 'מה יש לחיה?', o: ['a long neck', 'a long nose', 'a long tail'], a: 0, ref: 2 },
+        { t: 'mc', q: 'What color is the animal?', he: 'באיזה צבע החיה?', o: ['yellow and brown', 'pink and white', 'black and white'], a: 0, ref: 3 },
+        { t: 'pic', q: 'What does it eat?', he: 'מה היא אוכלת?', o: [['🌿', 'leaves'], ['🍌', 'bananas'], ['🐟', 'fish']], a: 0, ref: 4 },
+        { t: 'pic', q: 'Who am I?', he: 'מי אני?', o: [['🦒', 'a giraffe'], ['🐘', 'an elephant'], ['🦁', 'a lion']], a: 0, ref: 6 }
+      ]
+    },
+    {
+      id: 'bath', level: 1, pic: '🛁', tile: 'rain', title: 'Bath Time', he: 'זמן אמבטיה',
+      lines: [
+        'It is bath time.',
+        'I have a yellow duck and a little boat.',
+        'Splash, splash! I play in the water.',
+        'Then my dog jumps in the bath!',
+        'Splash! Now Mom is wet.',
+        'Mom says, "Out, dog, out!"'
+      ],
+      qs: [
+        { t: 'pic', q: 'What is yellow?', he: 'מה צהוב?', o: [['🦆', 'a duck'], ['🚤', 'a boat'], ['🐶', 'a dog']], a: 0, ref: 1 },
+        { t: 'yn', q: 'I play in the water.', he: 'אני משחק/ת במים.', a: 0, ref: 2 },
+        { t: 'mc', q: 'Who jumps in the bath?', he: 'מי קופץ לאמבטיה?', o: ['my dog', 'my cat', 'my brother'], a: 0, ref: 3 },
+        { t: 'mc', q: 'Who is wet now?', he: 'מי רטוב עכשיו?', o: ['Mom', 'Dad', 'Grandma'], a: 0, ref: 4 },
+        { t: 'fill', q: 'Mom says, "Out, ___, out!"', he: 'אמא אומרת: "החוצה, ___, החוצה!"', o: ['dog', 'duck', 'boat'], a: 0, ref: 5 }
+      ]
+    },
+    {
+      id: 'monster', level: 1, pic: '👾', tile: 'zoo', title: 'The Monster Under My Bed', he: 'המפלצת מתחת למיטה',
+      lines: [
+        'There is a monster under my bed.',
+        'He is small and purple.',
+        'He has three eyes and one big tooth.',
+        'Is he scary? No!',
+        'He is scared of the dark.',
+        'So at night, I give him my little lamp.'
+      ],
+      qs: [
+        { t: 'mc', q: 'Where is the monster?', he: 'איפה המפלצת?', o: ['under my bed', 'in the kitchen', 'in a tree'], a: 0, ref: 0 },
+        { t: 'mc', q: 'What color is the monster?', he: 'באיזה צבע המפלצת?', o: ['purple', 'green', 'orange'], a: 0, ref: 1 },
+        { t: 'mc', q: 'How~many eyes does he have?', he: 'כמה עיניים יש לו?', o: ['three (3)', 'two (2)', 'one (1)'], a: 0, ref: 2 },
+        { t: 'yn', q: 'The monster is scary.', he: 'המפלצת מפחידה.', a: 1, ref: 3 },
+        { t: 'fill', q: 'He is scared of the ___.', he: 'הוא מפחד מה___.', o: ['dark', 'cat', 'sun'], a: 0, ref: 4 }
+      ]
+    },
+    {
+      id: 'grandma', level: 1, pic: '🛹', tile: 'bear', title: 'Super Grandma', he: 'סופר סבתא',
+      lines: [
+        'This is my grandma.',
+        'She is old, but she is fast!',
+        'Grandma can ride a skateboard.',
+        'She can swim in the sea.',
+        'She can climb a tree.',
+        'I love my super grandma!'
+      ],
+      qs: [
+        { t: 'yn', q: 'Grandma is slow.', he: 'סבתא איטית.', a: 1, ref: 1 },
+        { t: 'pic', q: 'What can Grandma ride?', he: 'על מה סבתא יכולה לרכוב?', o: [['🛹', 'a skateboard'], ['🚲', 'a bike'], ['🐴', 'a horse']], a: 0, ref: 2 },
+        { t: 'mc', q: 'Where can Grandma swim?', he: 'איפה סבתא יכולה לשחות?', o: ['in the sea', 'in the bath', 'in the park'], a: 0, ref: 3 },
+        { t: 'fill', q: 'She can climb a ___.', he: 'היא יכולה לטפס על ___.', o: ['tree', 'cake', 'cat'], a: 0, ref: 4 },
+        { t: 'yn', q: 'Grandma is old.', he: 'סבתא זקנה.', a: 0, ref: 1 }
+      ]
+    },
+    {
       id: 'park', level: 2, pic: '🌳', tile: 'park', title: 'In the Park', he: 'בפארק',
       lines: [
         'It is a sunny day.',
@@ -463,6 +615,151 @@ button:focus-visible{ outline:3px solid var(--accent); outline-offset:2px; }
       ]
     },
     {
+      id: 'dragon', level: 2, pic: '🐉', tile: 'park', title: 'Spark the Dragon', he: 'ספארק הדרקון',
+      lines: [
+        'Spark is a little green dragon.',
+        'All the big dragons can make fire.',
+        "But Spark can't make fire. He can only make bubbles!",
+        'The other dragons laugh at him.',
+        'One day, there is a big fire in the forest.',
+        'Spark flies to the river and makes many water bubbles.',
+        'The bubbles stop the fire!',
+        'Now all the dragons say, "Thank you, Spark!"'
+      ],
+      qs: [
+        { t: 'mc', q: 'What color is Spark?', he: 'באיזה צבע ספארק?', o: ['green', 'red', 'black'], a: 0, ref: 0 },
+        { t: 'yn', q: 'Spark can make fire.', he: 'ספארק יכול לעשות אש.', a: 1, ref: 2 },
+        { t: 'mc', q: 'What can Spark make?', he: 'מה ספארק יכול לעשות?', o: ['bubbles', 'fire', 'cakes'], a: 0, ref: 2 },
+        { t: 'mc', q: 'Where is the big fire?', he: 'איפה השריפה הגדולה?', o: ['in the forest', 'at school', 'in the kitchen'], a: 0, ref: 4 },
+        { t: 'fill', q: 'The bubbles stop the ___!', he: 'הבועות עוצרות את ה___!', o: ['fire', 'rain', 'dragons'], a: 0, ref: 6 },
+        { t: 'mc', q: 'What do the dragons say at the end?', he: 'מה הדרקונים אומרים בסוף?', o: ['"Thank you, Spark!"', '"Go away, Spark!"', '"Good night, Spark!"'], a: 0, ref: 7 }
+      ]
+    },
+    {
+      id: 'alien', level: 2, pic: '👽', tile: 'zoo', title: 'The New Kid', he: 'הילד החדש',
+      lines: [
+        'There is a new kid in my class.',
+        'His name is Zib. He has green skin and four arms.',
+        'Zib is from Mars!',
+        'In math, Zib writes with four pencils.',
+        'At lunch, he eats his sandwich... and the bag!',
+        'In the yard, he plays ball with four hands. He is the best!',
+        'Zib is funny. Now he is my best friend.'
+      ],
+      qs: [
+        { t: 'mc', q: "What is the new kid's name?", he: 'איך קוראים לילד החדש?', o: ['Zib', 'Zack', 'Tom'], a: 0, ref: 1 },
+        { t: 'mc', q: 'How~many arms does Zib have?', he: 'כמה ידיים יש לזיב?', o: ['four (4)', 'two (2)', 'six (6)'], a: 0, ref: 1 },
+        { t: 'mc', q: 'Where is Zib from?', he: 'מאיפה זיב?', o: ['Mars', 'the zoo', 'the sea'], a: 0, ref: 2 },
+        { t: 'fill', q: 'In math, Zib writes with four ___.', he: 'בשיעור חשבון זיב כותב עם ארבעה ___.', o: ['pencils', 'feet', 'cakes'], a: 0, ref: 3 },
+        { t: 'yn', q: 'At lunch, Zib eats the bag too.', he: 'בארוחת הצהריים זיב אוכל גם את השקית.', a: 0, ref: 4 },
+        { t: 'mc', q: 'Who is my best friend now?', he: 'מי החבר הכי טוב שלי עכשיו?', o: ['Zib', 'Tom', 'Ben'], a: 0, ref: 6 }
+      ]
+    },
+    {
+      id: 'race', level: 2, pic: '🐌', tile: 'park', title: 'The Big Race', he: 'המרוץ הגדול',
+      lines: [
+        'A rabbit and a snail have a race.',
+        '"I am fast, and you are slow," says the rabbit.',
+        'The rabbit runs very fast.',
+        'The snail goes slow, slow, slow.',
+        'The rabbit sees a big carrot and stops to eat.',
+        'Then he is tired, and he sleeps under a tree.',
+        'The snail does not stop.',
+        'Who wins the race? The snail!'
+      ],
+      qs: [
+        { t: 'mc', q: 'Who is fast?', he: 'מי מהיר?', o: ['the rabbit', 'the snail', 'the tree'], a: 0, ref: 1 },
+        { t: 'pic', q: 'What does the rabbit eat?', he: 'מה הארנב אוכל?', o: [['🥕', 'a carrot'], ['🍎', 'an apple'], ['🍕', 'pizza']], a: 0, ref: 4 },
+        { t: 'yn', q: 'The rabbit sleeps under a tree.', he: 'הארנב ישן מתחת לעץ.', a: 0, ref: 5 },
+        { t: 'mc', q: 'Why does the rabbit sleep?', he: 'למה הארנב ישן?', o: ['He is tired.', 'He is sad.', 'He is sick.'], a: 0, ref: 5 },
+        { t: 'yn', q: 'The snail stops to eat.', he: 'החילזון עוצר לאכול.', a: 1, ref: 6 },
+        { t: 'fill', q: 'The ___ wins the race.', he: 'ה___ מנצח במרוץ.', o: ['snail', 'rabbit', 'carrot'], a: 0, ref: 7 }
+      ]
+    },
+    {
+      id: 'chef', level: 2, pic: '🍳', tile: 'cat', title: 'Dad the Chef', he: 'אבא השף',
+      lines: [
+        'Today Dad wants to cook dinner.',
+        'He puts on a big white hat.',
+        'First, he makes soup. The soup is very salty!',
+        'Then he makes rice. The rice is black!',
+        'Then he makes a cake. Boom! The cake is on the wall!',
+        'Mom looks at the kitchen and laughs.',
+        '"Let\'s order pizza," she says.'
+      ],
+      qs: [
+        { t: 'mc', q: 'What does Dad put on?', he: 'מה אבא חובש?', o: ['a big white hat', 'a red hat', 'big shoes'], a: 0, ref: 1 },
+        { t: 'mc', q: 'What is wrong with the soup?', he: 'מה לא בסדר עם המרק?', o: ['It is very salty.', 'It is cold.', 'It is blue.'], a: 0, ref: 2 },
+        { t: 'mc', q: 'What color is the rice?', he: 'באיזה צבע האורז?', o: ['black', 'white', 'yellow'], a: 0, ref: 3 },
+        { t: 'yn', q: 'The cake is on the wall.', he: 'העוגה על הקיר.', a: 0, ref: 4 },
+        { t: 'yn', q: 'Mom is angry.', he: 'אמא כועסת.', a: 1, ref: 5 },
+        { t: 'fill', q: '"Let\'s order ___," she says.', he: '"בואו נזמין ___," היא אומרת.', o: ['pizza', 'soup', 'rice'], a: 0, ref: 6 }
+      ]
+    },
+    {
+      id: 'rocket', level: 2, pic: '🚀', tile: 'rain', title: 'Ori Goes to the Moon', he: 'אורי טס לירח',
+      lines: [
+        'Ori has a very big box.',
+        'He paints it white and red. Now it is a rocket!',
+        'Ori sits in the rocket with his cat, Pita.',
+        '"Three, two, one... go!" says Ori.',
+        'In his game, they fly to the moon.',
+        'On the moon, they jump very high.',
+        'Then Mom calls, "Ori, dinner!"',
+        'The rocket flies back home, fast!'
+      ],
+      qs: [
+        { t: 'mc', q: 'What does Ori paint?', he: 'מה אורי צובע?', o: ['a big box', 'a car', 'a wall'], a: 0, ref: 1 },
+        { t: 'mc', q: 'What color is the rocket?', he: 'באיזה צבע הטיל?', o: ['white and red', 'blue and green', 'black and yellow'], a: 0, ref: 1 },
+        { t: 'mc', q: 'Who goes with Ori?', he: 'מי טס עם אורי?', o: ['his cat', 'his dog', 'his dad'], a: 0, ref: 2 },
+        { t: 'pic', q: 'Where do they fly?', he: 'לאן הם טסים?', o: [['🌙', 'to the moon'], ['🌊', 'to the sea'], ['🌳', 'to the park']], a: 0, ref: 4 },
+        { t: 'yn', q: 'On the moon, they sleep.', he: 'על הירח הם ישנים.', a: 1, ref: 5 },
+        { t: 'fill', q: 'Then Mom calls, "Ori, ___!"', he: 'ואז אמא קוראת: "אורי, ___!"', o: ['dinner', 'bath', 'school'], a: 0, ref: 6 }
+      ]
+    },
+    {
+      id: 'octopus', level: 2, pic: '🐙', tile: 'zoo', title: 'Amazing Octopus', he: 'התמנון המדהים',
+      lines: [
+        'The octopus lives in the sea.',
+        'It has eight long arms.',
+        'It has three hearts!',
+        'Its blood is blue.',
+        'An octopus can change its color.',
+        'It can be red, white or brown, like the rocks.',
+        'When a big fish comes, the octopus hides.',
+        'The octopus is very smart!'
+      ],
+      qs: [
+        { t: 'mc', q: 'Where does the octopus live?', he: 'איפה התמנון גר?', o: ['in the sea', 'in a tree', 'in the park'], a: 0, ref: 0 },
+        { t: 'mc', q: 'How~many arms does it have?', he: 'כמה זרועות יש לו?', o: ['eight (8)', 'six (6)', 'ten (10)'], a: 0, ref: 1 },
+        { t: 'mc', q: 'How~many hearts does it have?', he: 'כמה לבבות יש לו?', o: ['three (3)', 'one (1)', 'two (2)'], a: 0, ref: 2 },
+        { t: 'yn', q: 'Its blood is red.', he: 'הדם שלו אדום.', a: 1, ref: 3 },
+        { t: 'yn', q: 'The octopus can change its color.', he: 'התמנון יכול לשנות את הצבע שלו.', a: 0, ref: 4 },
+        { t: 'fill', q: 'The octopus is very ___!', he: 'התמנון מאוד ___!', o: ['smart', 'sad', 'slow'], a: 0, ref: 7 }
+      ]
+    },
+    {
+      id: 'parrot', level: 2, pic: '🦜', tile: 'park', title: 'Coco the Parrot', he: 'קוקו התוכי',
+      lines: [
+        'Grandpa has a green parrot. His name is Coco.',
+        'Coco can talk!',
+        'In the morning, Coco says, "Good morning!"',
+        'When the phone rings, Coco says, "Hello? Hello?"',
+        'When Grandpa sings, Coco says, "Stop! Stop!"',
+        "One day, Grandma can't find her glasses.",
+        'Coco says, "On your head! On your head!"',
+        'And there they are!'
+      ],
+      qs: [
+        { t: 'mc', q: "What is the parrot's name?", he: 'איך קוראים לתוכי?', o: ['Coco', 'Kiki', 'Bobo'], a: 0, ref: 0 },
+        { t: 'yn', q: 'Coco can talk.', he: 'קוקו יודע לדבר.', a: 0, ref: 1 },
+        { t: 'mc', q: 'What does Coco say in the morning?', he: 'מה קוקו אומר בבוקר?', o: ['"Good morning!"', '"Good night!"', '"Stop! Stop!"'], a: 0, ref: 2 },
+        { t: 'fill', q: 'When the phone rings, Coco says, "___?"', he: 'כשהטלפון מצלצל, קוקו אומר: "___?"', o: ['Hello', 'Stop', 'Yes'], a: 0, ref: 3 },
+        { t: 'mc', q: 'Who sings?', he: 'מי שר?', o: ['Grandpa', 'Grandma', 'Coco'], a: 0, ref: 4 },
+        { t: 'mc', q: "Where are Grandma's glasses?", he: 'איפה המשקפיים של סבתא?', o: ['on her head', 'on the bed', 'in the kitchen'], a: 0, ref: 6 }
+      ]
+    },
+    {
       id: 'cake', level: 3, pic: '🎂', tile: 'cake', title: "Sara's Birthday", he: 'יום ההולדת של שרה',
       lines: [
         "Today is Sara's birthday.",
@@ -509,6 +806,192 @@ button:focus-visible{ outline:3px solid var(--accent); outline-offset:2px; }
         { t: 'mc', q: 'Where was Bobo?', he: 'איפה היה בובו?', o: ['at a tea party', 'at school', 'in the park'], a: 0, ref: 8 },
         { t: 'fill', q: 'Dan gives Noa a big ___.', he: 'דן נותן לנועה ___ גדול.', o: ['hug', 'cake', 'box'], a: 0, ref: 9 }
       ]
+    },
+    {
+      id: 'chat', level: 3, pic: '📱', tile: 'rain', title: 'Messages', he: 'הודעות בטלפון',
+      lines: [
+        'Noa: Hi Yoni! Why are you not at school today?',
+        'Yoni: Hi Noa. I am at home. My tummy hurts.',
+        'Noa: Oh~no! Why?',
+        'Yoni: Yesterday was my birthday. I ate ten pieces of cake.',
+        'Noa: Ten? Wow!',
+        'Yoni: And five ice~creams...',
+        'Noa: Yoni!!!',
+        'Yoni: I know, I know. Today I only eat soup.',
+        'Noa: Feel better! I can bring you the homework.',
+        'Yoni: Thanks, Noa... Oh~no, homework!'
+      ],
+      qs: [
+        { t: 'mc', q: 'Where is Yoni today?', he: 'איפה יוני היום?', o: ['at home', 'at school', 'at the park'], a: 0, ref: 1 },
+        { t: 'mc', q: 'What hurts?', he: 'מה כואב?', o: ['his tummy', 'his head', 'his leg'], a: 0, ref: 1 },
+        { t: 'mc', q: 'Why does his tummy hurt?', he: 'למה כואבת לו הבטן?', o: ['He ate a lot of cake.', 'He is tired.', 'He fell in the park.'], a: 0, ref: 3 },
+        { t: 'mc', q: 'How~many pieces of cake did Yoni eat?', he: 'כמה חתיכות עוגה יוני אכל?', o: ['ten (10)', 'two (2)', 'five (5)'], a: 0, ref: 3 },
+        { t: 'yn', q: 'Today Yoni eats pizza.', he: 'היום יוני אוכל פיצה.', a: 1, ref: 7 },
+        { t: 'fill', q: 'Noa can bring Yoni the ___.', he: 'נועה יכולה להביא ליוני את ה___.', o: ['homework', 'cake', 'ball'], a: 0, ref: 8 },
+        { t: 'yn', q: 'Yoni is happy about the homework.', he: 'יוני שמח על שיעורי הבית.', a: 1, ref: 9 }
+      ]
+    },
+    {
+      id: 'shark', level: 3, pic: '🦈', tile: 'rain', title: 'Sam the Shark', he: 'סאם הכריש',
+      lines: [
+        'Sam is a big shark with lots of sharp teeth.',
+        'All the fish in the sea are afraid of him.',
+        'But Sam has a secret: he is afraid of little fish!',
+        'One day, a tiny orange fish swims to Sam.',
+        '"Hi! I am Pip. Do you want to play?" says the little fish.',
+        'Sam shakes. "Please don\'t eat me!" he says.',
+        'Pip laughs. "Eat you? I only eat green plants!"',
+        'Sam and Pip play hide~and~seek all day.',
+        'Now Sam is not afraid anymore. He has a tiny best friend.'
+      ],
+      qs: [
+        { t: 'mc', q: 'What is Sam?', he: 'מה זה סאם?', o: ['a shark', 'a fish', 'a frog'], a: 0, ref: 0 },
+        { t: 'yn', q: 'All the fish are afraid of Sam.', he: 'כל הדגים מפחדים מסאם.', a: 0, ref: 1 },
+        { t: 'mc', q: "What is Sam's secret?", he: 'מה הסוד של סאם?', o: ['He is afraid of little fish.', "He can't swim.", 'He has no teeth.'], a: 0, ref: 2 },
+        { t: 'mc', q: 'What color is Pip?', he: 'באיזה צבע פיפ?', o: ['orange', 'blue', 'green'], a: 0, ref: 3 },
+        { t: 'mc', q: 'What does Pip eat?', he: 'מה פיפ אוכל?', o: ['green plants', 'big sharks', 'pizza'], a: 0, ref: 6 },
+        { t: 'fill', q: 'Sam and Pip play hide and ___ all day.', he: 'סאם ופיפ משחקים מחבואים כל היום.', o: ['seek', 'sing', 'sleep'], a: 0, ref: 7 },
+        { t: 'yn', q: 'At the end, Sam is still afraid.', he: 'בסוף, סאם עדיין מפחד.', a: 1, ref: 8 }
+      ]
+    },
+    {
+      id: 'hat', level: 3, pic: '🎩', tile: 'zoo', title: "Grandpa's Magic Hat", he: 'הכובע הקסום של סבא',
+      lines: [
+        'Grandpa has an old black hat.',
+        'He says it is a magic hat.',
+        'On Monday, he puts his hand in the hat and finds a red ball.',
+        'On Tuesday, he finds a yellow banana.',
+        'On Wednesday, he finds a little white rabbit!',
+        'I want to try the magic too.',
+        'On Thursday, I put my hand in the hat.',
+        "I find... Grandpa's old socks!",
+        '"Hmm," says Grandpa. "The magic is tired today."'
+      ],
+      qs: [
+        { t: 'yn', q: 'The hat is new.', he: 'הכובע חדש.', a: 1, ref: 0 },
+        { t: 'mc', q: 'What color is the hat?', he: 'באיזה צבע הכובע?', o: ['black', 'red', 'white'], a: 0, ref: 0 },
+        { t: 'mc', q: 'What does Grandpa find on Monday?', he: 'מה סבא מוצא ביום שני?', o: ['a red ball', 'a banana', 'a rabbit'], a: 0, ref: 2 },
+        { t: 'pic', q: 'What does he find on Wednesday?', he: 'מה הוא מוצא ביום רביעי?', o: [['🐰', 'a rabbit'], ['🍌', 'a banana'], ['⚽', 'a ball']], a: 0, ref: 4 },
+        { t: 'mc', q: 'When do I put my hand in the hat?', he: 'מתי אני מכניס/ה את היד לכובע?', o: ['on Thursday', 'on Monday', 'on Sunday'], a: 0, ref: 6 },
+        { t: 'fill', q: "I find Grandpa's old ___.", he: 'אני מוצא/ת את ה___ הישנים של סבא.', o: ['socks', 'hat', 'cake'], a: 0, ref: 7 },
+        { t: 'yn', q: 'Grandpa says the magic is tired.', he: 'סבא אומר שהקסם עייף.', a: 0, ref: 8 }
+      ]
+    },
+    {
+      id: 'diary', level: 3, pic: '📔', tile: 'bag', title: "Maya's Diary", he: 'היומן של מאיה',
+      lines: [
+        'Sunday: Today we have a new teacher. Her name is Ms. Bell.',
+        'She has pink hair and a big smile.',
+        'Monday: Ms. Bell brings a box to class. In the box, there is a snake!',
+        'Everybody screams. But the snake is not real. It is a toy!',
+        'Tuesday: We go outside and learn about bugs.',
+        'Ms. Bell knows the name of every bug in the garden.',
+        'Wednesday: Ms. Bell is sick. We have a different teacher.',
+        'He is nice, but the day is long and boring.',
+        'Thursday: Ms. Bell is back! Everybody claps.'
+      ],
+      qs: [
+        { t: 'mc', q: "What is the new teacher's name?", he: 'איך קוראים למורה החדשה?', o: ['Ms. Bell', 'Ms. Pink', 'Ms. Smile'], a: 0, ref: 0 },
+        { t: 'mc', q: 'What color is her hair?', he: 'באיזה צבע השיער שלה?', o: ['pink', 'black', 'yellow'], a: 0, ref: 1 },
+        { t: 'mc', q: 'What is in the box?', he: 'מה יש בקופסה?', o: ['a toy snake', 'a real snake', 'a cake'], a: 0, ref: 3 },
+        { t: 'yn', q: 'On Tuesday, the class learns about bugs.', he: 'ביום שלישי הכיתה לומדת על חרקים.', a: 0, ref: 4 },
+        { t: 'mc', q: 'Why is there a different teacher on Wednesday?', he: 'למה יש מורה אחר ביום רביעי?', o: ['Ms. Bell is sick.', 'Ms. Bell is on the moon.', 'Ms. Bell is at the zoo.'], a: 0, ref: 6 },
+        { t: 'yn', q: 'The children like the day with the different teacher.', he: 'הילדים נהנים ביום עם המורה האחר.', a: 1, ref: 7 },
+        { t: 'fill', q: 'On Thursday, everybody ___.', he: 'ביום חמישי כולם ___.', o: ['claps', 'cries', 'sleeps'], a: 0, ref: 8 }
+      ]
+    },
+    {
+      id: 'map', level: 3, pic: '🗺️', tile: 'park', title: 'The Treasure Map', he: 'מפת האוצר',
+      lines: [
+        "Ella and Ben find an old map in Grandma's garden.",
+        'On the map, there is a big red X.',
+        '"A treasure!" says Ella. "Let\'s find it!"',
+        'They walk ten steps to the big tree.',
+        'Then they walk five steps to the water.',
+        'They dig and dig. Now they are dirty and tired.',
+        'At~last, they find a box.',
+        'Inside the box, there is a note: "Good~job! Now come in for cookies. Love, Grandma."',
+        'Grandma made the map!'
+      ],
+      qs: [
+        { t: 'mc', q: 'Where do Ella and Ben find the map?', he: 'איפה אלה ובן מוצאים את המפה?', o: ["in Grandma's garden", 'at school', 'in the sea'], a: 0, ref: 0 },
+        { t: 'mc', q: 'What is on the map?', he: 'מה יש על המפה?', o: ['a big red X', 'a big black dog', 'a small boat'], a: 0, ref: 1 },
+        { t: 'mc', q: 'How~many steps do they walk to the tree?', he: 'כמה צעדים הם הולכים עד העץ?', o: ['ten (10)', 'five (5)', 'two (2)'], a: 0, ref: 3 },
+        { t: 'yn', q: 'Ella and Ben are dirty and tired.', he: 'אלה ובן מלוכלכים ועייפים.', a: 0, ref: 5 },
+        { t: 'mc', q: 'What is in the box?', he: 'מה יש בקופסה?', o: ['a note', 'gold', 'a toy'], a: 0, ref: 7 },
+        { t: 'fill', q: 'Now come in for ___.', he: 'עכשיו בואו הביתה, יש ___.', o: ['cookies', 'soup', 'a bath'], a: 0, ref: 7 },
+        { t: 'mc', q: 'Who made the map?', he: 'מי הכין את המפה?', o: ['Grandma', 'Ben', 'Ella'], a: 0, ref: 8 }
+      ]
+    },
+    {
+      id: 'bees', level: 3, pic: '🐝', tile: 'cake', title: 'Busy Bees', he: 'דבורים חרוצות',
+      lines: [
+        'Bees live together in a home called a hive.',
+        'One hive can have thousands of bees!',
+        'The queen bee is the mother of all the bees.',
+        'The worker bees fly from flower to flower.',
+        'They drink a sweet juice from the flowers.',
+        'Then they make honey from it.',
+        'Bees dance to tell their friends where the flowers are!',
+        "Without bees, many fruits can't grow.",
+        'So when you see a bee, say "Thank you!" But don\'t touch it.'
+      ],
+      qs: [
+        { t: 'mc', q: "What is the bees' home called?", he: 'איך קוראים לבית של הדבורים?', o: ['a hive', 'a nest', 'a box'], a: 0, ref: 0 },
+        { t: 'yn', q: 'One hive has only ten bees.', he: 'בכוורת אחת יש רק עשר דבורים.', a: 1, ref: 1 },
+        { t: 'mc', q: 'Who is the mother of all the bees?', he: 'מי האמא של כל הדבורים?', o: ['the queen bee', 'the worker bee', 'the flower'], a: 0, ref: 2 },
+        { t: 'pic', q: 'What do bees make?', he: 'מה דבורים מכינות?', o: [['🍯', 'honey'], ['🥛', 'milk'], ['🧃', 'juice']], a: 0, ref: 5 },
+        { t: 'mc', q: 'Why do bees dance?', he: 'למה דבורים רוקדות?', o: ['to tell their friends where the flowers are', 'because they hear music', 'to go to sleep'], a: 0, ref: 6 },
+        { t: 'fill', q: "Without bees, many ___ can't grow.", he: 'בלי דבורים, הרבה ___ לא יכולים לגדול.', o: ['fruits', 'cars', 'houses'], a: 0, ref: 7 },
+        { t: 'yn', q: 'It is a good idea to touch a bee.', he: 'זה רעיון טוב לגעת בדבורה.', a: 1, ref: 8 }
+      ]
+    },
+    {
+      id: 'swap', level: 3, pic: '🙃', tile: 'cat', title: 'Upside-Down Day', he: 'יום הפוך',
+      lines: [
+        'One morning, Tamar has an idea.',
+        '"Mom, today I am the mom, and you are the kid!"',
+        'Mom laughs and says, "OK!"',
+        'For breakfast, Tamar makes chocolate cake.',
+        'Mom plays video~games all morning.',
+        'At lunch, Mom says, "I don\'t want to eat my salad!"',
+        'Tamar says, "No salad, no ice~cream!"',
+        'In the evening, Tamar cleans the house.',
+        'She is very, very tired.',
+        '"Mom," she says, "tomorrow you can be the mom again."'
+      ],
+      qs: [
+        { t: 'mc', q: 'Who is the mom today?', he: 'מי האמא היום?', o: ['Tamar', 'Mom', 'Dad'], a: 0, ref: 1 },
+        { t: 'pic', q: 'What does Tamar make for breakfast?', he: 'מה תמר מכינה לארוחת בוקר?', o: [['🍰', 'chocolate cake'], ['🥗', 'a salad'], ['🥚', 'eggs']], a: 0, ref: 3 },
+        { t: 'mc', q: 'What does Mom do all morning?', he: 'מה אמא עושה כל הבוקר?', o: ['She plays video games.', 'She cleans the house.', 'She sleeps.'], a: 0, ref: 4 },
+        { t: 'mc', q: "What doesn't Mom want to eat?", he: 'מה אמא לא רוצה לאכול?', o: ['her salad', 'her ice cream', 'her cake'], a: 0, ref: 5 },
+        { t: 'yn', q: 'Tamar cleans the house.', he: 'תמר מנקה את הבית.', a: 0, ref: 7 },
+        { t: 'fill', q: 'Tamar is very, very ___.', he: 'תמר מאוד מאוד ___.', o: ['tired', 'happy', 'hungry'], a: 0, ref: 8 },
+        { t: 'mc', q: 'What does Tamar want tomorrow?', he: 'מה תמר רוצה מחר?', o: ['Mom can be the mom again.', 'No school.', 'More cake.'], a: 0, ref: 9 }
+      ]
+    },
+    {
+      id: 'cookies', level: 3, pic: '🍪', tile: 'bear', title: 'Who Ate the Cookies?', he: 'מי אכל את העוגיות?',
+      lines: [
+        'Mom bakes twelve cookies and puts them on the table.',
+        'After one hour, there are only six cookies!',
+        '"Who ate my cookies?" asks Mom.',
+        'Dad says, "Not me. I was at work."',
+        'Noa says, "Not me. I was in the shower."',
+        'Ben says, "Not me. I don\'t like cookies."',
+        'But Ben has chocolate on his face...',
+        'And Max, the dog, has crumbs on his nose!',
+        'Mom laughs. "OK, Ben and Max. No more cookies today!"'
+      ],
+      qs: [
+        { t: 'mc', q: 'How~many cookies does Mom bake?', he: 'כמה עוגיות אמא אופה?', o: ['twelve (12)', 'six (6)', 'ten (10)'], a: 0, ref: 0 },
+        { t: 'mc', q: 'How~many cookies are there after one hour?', he: 'כמה עוגיות נשארו אחרי שעה?', o: ['six (6)', 'twelve (12)', 'two (2)'], a: 0, ref: 1 },
+        { t: 'mc', q: 'Where was Dad?', he: 'איפה היה אבא?', o: ['at work', 'in the shower', 'in the garden'], a: 0, ref: 3 },
+        { t: 'yn', q: 'Noa was in the shower.', he: 'נועה הייתה במקלחת.', a: 0, ref: 4 },
+        { t: 'mc', q: "What is on Ben's face?", he: 'מה יש על הפנים של בן?', o: ['chocolate', 'milk', 'soup'], a: 0, ref: 6 },
+        { t: 'mc', q: 'Who is Max?', he: 'מי זה מקס?', o: ['the dog', 'the cat', 'Dad'], a: 0, ref: 7 },
+        { t: 'mc', q: 'Who ate the cookies?', he: 'מי אכל את העוגיות?', o: ['Ben and Max', 'Dad and Noa', 'Mom'], a: 0, ref: 8 }
+      ]
     }
   ];
 
@@ -542,14 +1025,14 @@ button:focus-visible{ outline:3px solid var(--accent); outline-offset:2px; }
     'do': 'מילת עזר לשאלה, לא מתרגמים אותה',
     'does': 'מילת עזר לשאלה, לא מתרגמים אותה',
     'dog': 'כלב',
-    'eat': 'אוכלים',
+    'eat': 'לאכול / אוכלים',
     'elephant': 'פיל',
     'eyes': 'עיניים',
     'first': 'קודם כל / בהתחלה',
     'four': 'ארבע (4)',
     'friends': 'חברים',
     'fun': 'כיף',
-    'funny': 'מצחיקים',
+    'funny': 'מצחיק / מצחיקים',
     'games': 'משחקים',
     'gets': 'מביא / משיג',
     'gives': 'נותן / נותנת',
@@ -613,7 +1096,7 @@ button:focus-visible{ outline:3px solid var(--accent); outline-offset:2px; }
     'tall': 'גבוה',
     'the': 'ה... (the cat = החתול)',
     'then': 'אחר כך',
-    'there': 'שם (are there = יש שם)',
+    'there': 'שם (there is / there are = יש)',
     'they': 'הם',
     'three': 'שלוש (3)',
     'to': 'ל... / אל',
@@ -683,7 +1166,322 @@ button:focus-visible{ outline:3px solid var(--accent); outline-offset:2px; }
     'under': 'מתחת ל...',
     'was': 'היה / הייתה',
     'why': 'למה',
-    'yellow': 'צהוב'
+    'yellow': 'צהוב',
+    'about': 'על (learn about bugs = לומדים על חרקים)',
+    'afraid': 'מפחד / מפחדת',
+    'after': 'אחרי',
+    'again': 'שוב',
+    'all': 'כל / כולם (all day = כל היום)',
+    'am': 'מילת חיבור (I am = אני)',
+    'angry': 'כועס / כועסת',
+    'animal': 'חיה',
+    'anymore': 'יותר (not anymore = כבר לא)',
+    'asks': 'שואלת / שואל',
+    'at last': 'סוף סוף',
+    'ate': 'אכל / אכלה',
+    'away': 'רחוק (runs away = בורח)',
+    'back': 'בחזרה',
+    'bake': 'לאפות',
+    'bakes': 'אופה',
+    'banana': 'בננה',
+    'bath': 'אמבטיה',
+    'be': 'להיות',
+    'bee': 'דבורה',
+    'beep': 'ביפ (השם של הרובוט)',
+    'bees': 'דבורים',
+    "bees'": 'של הדבורים',
+    'bell': 'בל (השם של המורה)',
+    "ben's": 'של בן',
+    'best': 'הכי טוב (best friend = חבר הכי טוב)',
+    'better': 'יותר טוב (feel better = תרגיש טוב)',
+    'blood': 'דם',
+    'boat': 'סירה',
+    'boom': 'בום!',
+    'boring': 'משעמם',
+    'breakfast': 'ארוחת בוקר',
+    'bring': 'להביא',
+    'brings': 'מביאה / מביא',
+    'brother': 'אח',
+    'bubbles': 'בועות',
+    'bug': 'חרק',
+    'bugs': 'חרקים',
+    'called': 'שקוראים לו (a home called a hive = בית שקוראים לו כוורת)',
+    'can': 'יכול / יכולה',
+    'carrot': 'גזר',
+    'change': 'לשנות',
+    'cheese': 'גבינה',
+    'children': 'ילדים',
+    'claps': 'מוחאים כפיים',
+    'class': 'כיתה',
+    'clean': 'לנקות',
+    'cleans': 'מנקה',
+    'climb': 'לטפס',
+    'coco': 'קוקו (השם של התוכי)',
+    'cook': 'לבשל',
+    'cookies': 'עוגיות',
+    'corn': 'תירס',
+    'crumbs': 'פירורים',
+    "dad's": 'של אבא',
+    'dance': 'לרקוד / רוקדות',
+    'dark': 'חושך',
+    'did': 'מילת עזר לשאלה בעבר, לא מתרגמים אותה',
+    'different': 'אחר / שונה',
+    'dig': 'חופרים',
+    'dinner': 'ארוחת ערב',
+    'dirty': 'מלוכלך / מלוכלכים',
+    "doesn't": 'לא (doesn\'t want = לא רוצה)',
+    "don't": 'לא / אל (don\'t eat me = אל תאכל אותי)',
+    'dragon': 'דרקון',
+    'dragons': 'דרקונים',
+    'drink': 'לשתות / שותות',
+    'duck': 'ברווז',
+    'eats': 'אוכל / אוכלת',
+    'eight': 'שמונה (8)',
+    'ella': 'אלה (שם של ילדה)',
+    'end': 'סוף (at the end = בסוף)',
+    'evening': 'ערב',
+    'everybody': 'כולם',
+    'face': 'פנים',
+    'fast': 'מהר / מהיר',
+    'feel': 'להרגיש (feel better = תרגיש טוב)',
+    'feet': 'כפות רגליים',
+    'find': 'למצוא / מוצאים',
+    'finds': 'מוצא',
+    'fire': 'אש / שריפה',
+    'fish': 'דג / דגים',
+    'five': 'חמש (5)',
+    'flies': 'עף / טס',
+    'flower': 'פרח',
+    'flowers': 'פרחים',
+    'fly': 'לעוף / טסים',
+    'for': 'בשביל / ל...',
+    'forest': 'יער',
+    'fred': 'פרד (השם של הצפרדע)',
+    'friend': 'חבר / חברה',
+    'frog': 'צפרדע',
+    'from': 'מ... (from Mars = ממאדים)',
+    'fruits': 'פירות',
+    'game': 'משחק',
+    'garden': 'גינה',
+    'giraffe': 'ג\'ירפה',
+    'give': 'נותן / נותנת',
+    'glasses': 'משקפיים',
+    'good': 'טוב',
+    'good job': 'כל הכבוד!',
+    "grandma's": 'של סבתא',
+    "grandpa's": 'של סבא',
+    'grow': 'לגדול',
+    'hair': 'שיער',
+    'hand': 'יד',
+    'hands': 'ידיים',
+    'hat': 'כובע',
+    'head': 'ראש',
+    'hearts': 'לבבות',
+    'hello': 'שלום / הלו',
+    'hi': 'היי / שלום',
+    'hide': 'להתחבא',
+    'hide and seek': 'מחבואים',
+    'hides': 'מתחבא',
+    'high': 'גבוה',
+    'him': 'אותו / לו',
+    'hive': 'כוורת',
+    'hmm': 'הממ... (כשחושבים)',
+    'home': 'בית (at home = בבית)',
+    'homework': 'שיעורי בית',
+    'honey': 'דבש',
+    'hour': 'שעה',
+    'house': 'בית',
+    'hurt': 'כואב / כואבת',
+    'hurts': 'כואב / כואבת',
+    'ice creams': 'גלידות',
+    'inside': 'בתוך',
+    'its': 'שלו / שלה (של חיה או של דבר)',
+    'juice': 'מיץ',
+    'jump': 'לקפוץ',
+    'jumps': 'קופץ',
+    'kid': 'ילד / ילדה',
+    "kid's": 'של הילד',
+    'know': 'יודע / יודעת',
+    'knows': 'יודעת / יודע',
+    'lamp': 'מנורה',
+    'laugh': 'צוחקים',
+    'learn': 'לומדים',
+    'learns': 'לומדת',
+    'leaves': 'עלים',
+    "let's": 'בואו נ... (let\'s find it = בואו נמצא את זה)',
+    'live': 'גרים / חיים',
+    'lives': 'גר / חי',
+    'log': 'בול עץ',
+    'lots': 'הרבה (lots of = הרבה)',
+    'lunch': 'ארוחת צהריים',
+    'made': 'הכינה / הכין',
+    'magic': 'קסם / קסום',
+    'many': 'הרבה',
+    'map': 'מפה',
+    'mars': 'מאדים (כוכב לכת)',
+    'math': 'חשבון',
+    'max': 'מקס (השם של הכלב)',
+    'me': 'אני / אותי (not me = לא אני)',
+    'monday': 'יום שני',
+    'monster': 'מפלצת',
+    'moon': 'ירח',
+    'more': 'עוד / יותר',
+    'morning': 'בוקר',
+    'mother': 'אמא',
+    'ms': 'גברת (Ms. Bell = המורה בל)',
+    'neck': 'צוואר',
+    'new': 'חדש / חדשה',
+    'nice': 'נחמד',
+    'note': 'פתק',
+    'octopus': 'תמנון',
+    'of': 'של',
+    'ok': 'אוקיי, בסדר',
+    'olives': 'זיתים',
+    'one': 'אחד / אחת, 1 (one day = יום אחד)',
+    'only': 'רק',
+    'oops': 'אופס!',
+    'or': 'או',
+    'orange': 'כתום',
+    'order': 'להזמין (order pizza = להזמין פיצה)',
+    'ori': 'אורי (שם של ילד)',
+    'other': 'אחרים / אחר',
+    'outside': 'בחוץ / החוצה',
+    'paint': 'צובע',
+    'paints': 'צובע',
+    'parrot': 'תוכי',
+    "parrot's": 'של התוכי',
+    'pencils': 'עפרונות',
+    'phone': 'טלפון',
+    'pieces': 'חתיכות',
+    'pink': 'ורוד',
+    'pip': 'פיפ (השם של הדג)',
+    'pita': 'פיתה (השם של החתולה)',
+    'pizza': 'פיצה',
+    'plants': 'צמחים',
+    'plays': 'משחק / משחקת',
+    'please': 'בבקשה',
+    'purple': 'סגול',
+    'put': 'לשים / שם',
+    'puts': 'שם (puts on = חובש, לובש)',
+    'queen': 'מלכה',
+    'rabbit': 'ארנב',
+    'race': 'מרוץ',
+    'real': 'אמיתי',
+    'rice': 'אורז',
+    'ride': 'לרכוב',
+    'rings': 'מצלצל',
+    'river': 'נהר',
+    'robot': 'רובוט',
+    "robot's": 'של הרובוט',
+    'rock': 'סלע',
+    'rocket': 'טיל, חללית',
+    'rocks': 'סלעים',
+    'room': 'חדר',
+    'runs': 'רץ (runs away = בורח)',
+    'salad': 'סלט',
+    'salty': 'מלוח',
+    'sam': 'סאם (השם של הכריש)',
+    "sam's": 'של סאם',
+    'sandwich': 'כריך',
+    'say': 'אומרים / תגידו',
+    'scared': 'מפחד (scared of the dark = מפחד מהחושך)',
+    'scary': 'מפחיד',
+    'school': 'בית ספר',
+    'screams': 'צורחים',
+    'sea': 'ים',
+    'secret': 'סוד',
+    'sees': 'רואה',
+    'shakes': 'רועד',
+    'shark': 'כריש',
+    'sharp': 'חדות / חד',
+    'shoes': 'נעליים',
+    'shower': 'מקלחת',
+    'sick': 'חולה',
+    'sings': 'שר',
+    'sits': 'יושב',
+    'six': 'שש (6)',
+    'skateboard': 'סקייטבורד',
+    'skin': 'עור',
+    'slow': 'איטי / לאט',
+    'smart': 'חכם',
+    'smile': 'חיוך',
+    'snail': 'חילזון',
+    'snake': 'נחש',
+    'so': 'אז / לכן',
+    'socks': 'גרביים',
+    'soup': 'מרק',
+    'spark': 'ספארק (השם של הדרקון)',
+    'splash': 'שפריץ! (הקול של המים)',
+    'steps': 'צעדים',
+    'still': 'עדיין',
+    'stop': 'לעצור / עצור!',
+    'sunday': 'יום ראשון',
+    'super': 'סופר, מעולה',
+    'sweet': 'מתוק',
+    'swim': 'לשחות',
+    'swims': 'שוחה',
+    'table': 'שולחן',
+    'talk': 'לדבר',
+    'tamar': 'תמר (שם של ילדה)',
+    'teacher': 'מורה',
+    "teacher's": 'של המורה',
+    'teeth': 'שיניים',
+    'tell': 'לספר / להגיד',
+    'ten': 'עשר (10)',
+    'thank': 'תודה (thank you = תודה לך)',
+    'thanks': 'תודה',
+    'their': 'שלהם',
+    'them': 'אותם',
+    'thousands': 'אלפים',
+    'thursday': 'יום חמישי',
+    'time': 'זמן (bath time = זמן אמבטיה)',
+    'tiny': 'קטנטן',
+    'tired': 'עייף / עייפה',
+    'together': 'ביחד',
+    'tomorrow': 'מחר',
+    'tooth': 'שן',
+    'touch': 'לגעת',
+    'toy': 'צעצוע',
+    'treasure': 'אוצר',
+    'trees': 'עצים',
+    'try': 'לנסות',
+    'tuesday': 'יום שלישי',
+    'tummy': 'בטן',
+    'twelve': 'שתים עשרה (12)',
+    'two': 'שתיים (2)',
+    'video games': 'משחקי מחשב',
+    'walk': 'הולכים',
+    'wall': 'קיר',
+    'want': 'רוצה',
+    'wants': 'רוצה',
+    'water': 'מים',
+    'we': 'אנחנו',
+    'wednesday': 'יום רביעי',
+    'wet': 'רטוב / רטובה',
+    'white': 'לבן',
+    'wins': 'מנצח',
+    'without': 'בלי',
+    'work': 'עבודה (at work = בעבודה)',
+    'worker': 'פועלת (worker bees = דבורים פועלות)',
+    'wow': 'וואו!',
+    'writes': 'כותב',
+    'wrong': 'לא בסדר (what is wrong = מה לא בסדר)',
+    'x': 'איקס (סימן על המפה)',
+    'yard': 'חצר',
+    'yesterday': 'אתמול',
+    'yoni': 'יוני (שם של ילד)',
+    'you': 'אתה / את',
+    'your': 'שלך',
+    'yuck': 'איכס!',
+    'yum': 'יאמי! טעים!',
+    'yummy': 'טעים',
+    'zib': 'זיב (השם של הילד מהחלל)'
+  };
+
+  const LEVEL_NOTE = {
+    1: 'משפטים קצרים ומילים ראשונות',
+    2: 'סיפורים קצת יותר ארוכים',
+    3: 'סיפורים ארוכים ושאלות חשיבה'
   };
 
   const PRAISE = ['Great job!', 'Well done!', 'Super!', 'You got it!', 'Excellent!', "Yes! That's right!"];
@@ -927,7 +1725,7 @@ button:focus-visible{ outline:3px solid var(--accent); outline-offset:2px; }
     const b = best(), name = userName();
     const total = STORIES.reduce((n, s) => n + (has(b, s.id) ? b[s.id] : 0), 0);
     const max = STORIES.reduce((n, s) => n + s.qs.length, 0);
-    const cards = STORIES.map(s => {
+    const card = s => {
       const n = s.qs.length;
       const status = has(b, s.id)
         ? `<span class="minis">${s.qs.map((_, i) => star(i < b[s.id] ? 'xs' : 'xs empty')).join('')}</span><span>${b[s.id]} מתוך ${n} כוכבים</span>`
@@ -935,12 +1733,24 @@ button:focus-visible{ outline:3px solid var(--accent); outline-offset:2px; }
       return `<button type="button" class="card" data-act="open" data-sid="${s.id}">
         <span class="tile" style="background:var(--tile-${s.tile})"><span class="emo-xl" aria-hidden="true">${s.pic}</span></span>
         <span class="card-body">
-          <span class="lvl">רמה ${s.level} ${levelDots(s.level)}</span>
           <span class="card-title"><bdi>${esc(s.title)}</bdi></span>
           <span class="card-he">${esc(s.he)}</span>
           <span class="status">${status}</span>
         </span>
       </button>`;
+    };
+    const sections = Object.keys(LEVEL_NOTE).map(Number).map(lv => {
+      const list = STORIES.filter(s => s.level === lv);
+      const got = list.reduce((n, s) => n + (has(b, s.id) ? b[s.id] : 0), 0);
+      const all = list.reduce((n, s) => n + s.qs.length, 0);
+      return `<section class="lvl-sec" aria-labelledby="lvl-${lv}">
+          <div class="lvl-head">
+            <h3 id="lvl-${lv}">רמה ${lv} ${levelDots(lv)}</h3>
+            <span class="lvl-note">${LEVEL_NOTE[lv]}</span>
+            <span class="lvl-count">${got} / ${all} כוכבים</span>
+          </div>
+          <div class="stories">${list.map(card).join('')}</div>
+        </section>`;
     }).join('');
 
     $('#view').innerHTML = `
@@ -960,7 +1770,7 @@ button:focus-visible{ outline:3px solid var(--accent); outline-offset:2px; }
           <li><span class="tip-ico"><span class="mk" dir="ltr">abc</span></span><span>טעית? לא נורא! הסימון הצהוב יראה לך באיזו שורה מסתתרת התשובה</span></li>
         </ul>
         <h2 class="sec">${g('בחרי סיפור', 'בחר סיפור')}</h2>
-        <div class="stories">${cards}</div>
+        ${sections}
       </section>`;
   }
 
